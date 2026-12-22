@@ -617,3 +617,50 @@
     width: 100%;
   }
 }
+
+/* Less to read on a phone: the song, the choices and the start button. */
+@media (max-width: 700px) {
+  .kicker,
+  .coverWrap > p,
+  .coverLabel,
+  .controlTitle > small,
+  .videoCurrent > div:not(:only-child),
+  .explanation span {
+    display: none;
+  }
+
+  .layout {
+    gap: 18px;
+  }
+
+  .coverWrap {
+    width: 150px;
+  }
+
+  .initial {
+    font-size: 80px;
+  }
+
+  .options h2 {
+    margin: 8px 0 8px;
+    font-size: 16px;
+  }
+
+  .control {
+    margin-top: 14px;
+  }
+
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 0;
+  }
+
+  .explanation strong {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .actions {
+    margin-top: 18px;
+  }
+}

@@ -22,6 +22,11 @@ Derived from: Output/phase-18-spec.md (draft). Review before building.
 - [ ] Library, a list, adding songs, song setup.
 - [ ] How to play, About.
 
+## Feedback from your iPhone (2026-12-21, after step 1)
+- [x] Song screen: less text, and no Spotify choice for songs that only play from YouTube.
+- [ ] Find songs faster (to agree first): after signing in, recent songs ready to play, with Recent, Favorites and your lists to switch between; adding songs comes after. Changes the computer version too.
+- [ ] Hear a line again (to agree first): some lines are packed and seconds of the song get lost. A "repeat this line" button, and the song starts a moment earlier after waiting for you. Changes the game on computer too.
+
 ## 2. Game screen
 - [ ] Video across the top, lyrics under it, slimmer player bar, "Wrong video?" link moved.
 - [ ] Results screens (Type and Sing).

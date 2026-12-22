@@ -172,27 +172,32 @@ export function SongClient({ trackId, from }: { trackId: string; from: string | 
                 </div>
               </div>
 
+              {/* A song added from YouTube has only one place to play from, so there is
+                  nothing to choose: just the way to swap the video. */}
               <div className={styles.control}>
-                <div className={styles.controlTitle}>
-                  <span>Music from</span>
-                  <small>
-                    {source === "youtube" ? "A short ad can play first" : "Needs Spotify Premium"}
-                  </small>
-                </div>
-                <div className={styles.segmented}>
-                  {(["youtube", "spotify"] as const).map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      className={s === source ? styles.on : ""}
-                      aria-pressed={s === source}
-                      disabled={fromYouTubeOnly && s === "spotify"}
-                      onClick={() => setSource(s)}
-                    >
-                      {s === "youtube" ? "YouTube" : "Spotify"}
-                    </button>
-                  ))}
-                </div>
+                {!fromYouTubeOnly && (
+                  <>
+                    <div className={styles.controlTitle}>
+                      <span>Music from</span>
+                      <small>
+                        {source === "youtube" ? "A short ad can play first" : "Needs Spotify Premium"}
+                      </small>
+                    </div>
+                    <div className={styles.segmented}>
+                      {(["youtube", "spotify"] as const).map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          className={s === source ? styles.on : ""}
+                          aria-pressed={s === source}
+                          onClick={() => setSource(s)}
+                        >
+                          {s === "youtube" ? "YouTube" : "Spotify"}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
                 {source === "youtube" && (
                   <VideoPicker
                     trackId={trackId}
@@ -205,7 +210,8 @@ export function SongClient({ trackId, from }: { trackId: string; from: string | 
 
               <div className={styles.explanation}>
                 <strong>
-                  {mode === "sing" ? SING_DESCRIPTIONS[level] : DIFFICULTIES[level].description}
+                  {/* The first sentence says it all; the rest is on How to play. */}
+                  {(mode === "sing" ? SING_DESCRIPTIONS[level] : DIFFICULTIES[level].description).split(".")[0]}
                 </strong>
                 <span>
                   {mode === "sing"
