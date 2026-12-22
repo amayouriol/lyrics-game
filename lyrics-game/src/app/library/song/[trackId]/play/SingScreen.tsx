@@ -105,13 +105,21 @@ export function SingScreen({
     positionSec,
     lineIndex,
     togglePause,
+    repeatLine,
     resume,
     unblock,
     retry,
     stop,
     setHoldBeforeMs,
     getPositionMs,
-  } = usePlayback({ trackId, videoId, durationMs: track.durationMs, lineTimesMs, onEnded });
+  } = usePlayback({
+    trackId,
+    videoId,
+    durationMs: track.durationMs,
+    lineTimesMs,
+    onEnded,
+    rewindOnResume: true,
+  });
 
   // Listening goes on while the song waits for you (Easy).
   const playing = status.kind === "playing" && (!paused || held);
@@ -267,6 +275,16 @@ export function SingScreen({
     };
   }
 
+  /** Another go at this line: words already heard stay, and the song waits for it again. */
+  function repeat() {
+    setWaitedOut((done) => {
+      const next = new Set(done);
+      next.delete(currentLine);
+      return next;
+    });
+    repeatLine();
+  }
+
   async function quit() {
     await stop();
     router.push(backHref);
@@ -415,6 +433,14 @@ export function SingScreen({
               {mic.label}
             </button>
             <div className={`${styles.help} ${styles[helpLine.tone]}`}>{helpLine.text}</div>
+            <button
+              type="button"
+              className={styles.repeat}
+              disabled={currentLine < 0}
+              onClick={repeat}
+            >
+              ↺ Repeat line
+            </button>
             <div className={styles.lineNumber}>
               Line {Math.max(0, lineIndex)} of {lines.length}
             </div>

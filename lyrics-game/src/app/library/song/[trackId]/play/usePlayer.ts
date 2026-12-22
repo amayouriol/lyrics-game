@@ -195,7 +195,9 @@ export function usePlayer({
       dropped = false;
       missedChecks = 0;
       const jump = jumpRef.current;
-      if (performance.now() < jump.until && state.position > jump.target + 2_500) return;
+      if (performance.now() < jump.until && (state.paused || state.position > jump.target + 2_500)) {
+        return; // the old spot, or a pause that isn't yours
+      }
       const hold = holdRef.current;
       if (heldRef.current && hold !== null) {
         // Waiting for an answer: Spotify may report a spot a little past the

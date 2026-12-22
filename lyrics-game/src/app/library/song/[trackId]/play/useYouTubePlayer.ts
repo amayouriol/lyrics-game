@@ -164,7 +164,11 @@ export function useYouTubePlayer({
         return;
       }
       const jump = jumpRef.current;
-      if (performance.now() < jump.until && p.getCurrentTime() * 1000 > jump.target + 2_500) return;
+      if (performance.now() < jump.until) {
+        // Just after a jump the player can still report the old spot, or a
+        // pause that isn't yours.
+        if (state === YT_STATE.paused || p.getCurrentTime() * 1000 > jump.target + 2_500) return;
+      }
 
       if (state === YT_STATE.playing) {
         const hold = holdRef.current;
