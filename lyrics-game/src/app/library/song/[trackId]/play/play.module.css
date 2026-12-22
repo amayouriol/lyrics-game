@@ -662,3 +662,110 @@
   cursor: default;
   opacity: 0.4;
 }
+
+/* Phones (Phase 18): the game fills what's visible, under the video, even with
+   the keyboard open. */
+@media (max-width: 700px) {
+  .stage {
+    position: fixed;
+    top: var(--vv-top, 0px);
+    right: 0;
+    left: 0;
+    height: var(--vv-height, 100dvh);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .stage.withVideo {
+    padding-top: var(--video-h);
+  }
+
+  .stage .body {
+    min-height: 0;
+    gap: 8px;
+    padding: 8px 16px;
+    overflow-y: auto;
+  }
+
+  .stage .quit {
+    min-height: 44px;
+  }
+
+  .tile {
+    gap: 6px;
+    padding: 5px 10px;
+  }
+
+  .tile b {
+    font-size: 20px;
+  }
+
+  .center {
+    flex: 1 0 auto;
+    min-height: 0;
+    justify-content: safe center;
+    gap: 12px;
+  }
+
+  .lyrics {
+    gap: 10px;
+  }
+
+  .currentLine {
+    font-size: 24px;
+  }
+
+  .prevLine,
+  .nextLine {
+    font-size: 15px;
+  }
+
+  .below {
+    gap: 6px;
+  }
+
+  .help {
+    min-height: 0;
+    font-size: 13px;
+  }
+
+  .panel {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  /* With the keyboard open, only what you need to answer. */
+  :global(:root[data-keyboard]) .prevLine,
+  :global(:root[data-keyboard]) .nextLine,
+  :global(:root[data-keyboard]) .lineNumber,
+  :global(:root[data-keyboard]) .help.muted,
+  :global(:root[data-keyboard]) .playerBar {
+    display: none;
+  }
+
+  .resultsTop {
+    gap: 14px;
+    padding: 32px 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .verdict {
+    font-size: clamp(32px, 10vw, 48px);
+  }
+
+  .guesses {
+    padding: 32px 20px 48px;
+  }
+
+  .receipts {
+    font-size: 17px;
+  }
+
+  .again {
+    width: 100%;
+  }
+
+  .outline {
+    min-height: 48px;
+  }
+}

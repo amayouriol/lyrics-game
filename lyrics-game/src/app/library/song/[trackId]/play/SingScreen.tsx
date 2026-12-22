@@ -31,6 +31,7 @@ import {
 } from "@/lib/sing";
 import type { TrackSummary } from "../loadSong";
 import { useLineGlide, useSweep } from "./lyricsMotion";
+import { useVisibleArea } from "./useVisibleArea";
 import type { ListeningProblem } from "./useListening";
 import { useListening } from "./useListening";
 import { usePlayback } from "./usePlayback";
@@ -91,6 +92,7 @@ export function SingScreen({
   onFinished: (result: SingGameResult) => void;
 }) {
   const router = useRouter();
+  useVisibleArea();
   const lineTimesMs = useMemo(() => lines.map((l) => l.timeMs), [lines]);
   const sungLines = useMemo(() => singLines(lines, level, singable), [lines, level, singable]);
   const [gameId] = useState(() => crypto.randomUUID());
@@ -299,7 +301,7 @@ export function SingScreen({
         : { label: paused && !held ? "Paused" : "Starting…", className: styles.micIdle };
 
   return (
-    <main className={styles.main}>
+    <main className={`${styles.main} ${styles.stage} ${videoId ? styles.withVideo : ""}`}>
       {videoId && <WrongVideoLink href={backHref} />}
       <div className={styles.body}>
         <div className={styles.topBar}>

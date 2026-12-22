@@ -21,3 +21,16 @@
 .link:hover {
   background: #000;
 }
+
+/* On a phone the video is across the top; the link sits just under it. */
+@media (max-width: 700px) {
+  .row {
+    position: static;
+    width: auto;
+    justify-content: flex-end;
+  }
+
+  :global(:root[data-keyboard]) .row {
+    display: none;
+  }
+}

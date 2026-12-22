@@ -32,6 +32,7 @@ import type { WordResult } from "@/lib/progress";
 import { loadSong, playHref, songHref, type SongResult, type TrackSummary } from "../loadSong";
 import { useSingLanguage, type PlayMode } from "../singPrefs";
 import { useLineGlide, useSweep } from "./lyricsMotion";
+import { useVisibleArea } from "./useVisibleArea";
 import { PlayAgain, ResultTile, Verdict } from "./ResultParts";
 import { SingResults, SingScreen, type SingGameResult } from "./SingScreen";
 import { LISTEN_LANG } from "./speech";
@@ -253,6 +254,7 @@ function PlayScreen({
   onFinished: (result: GameResult) => void;
 }) {
   const router = useRouter();
+  useVisibleArea();
   const blankById = useMemo(() => new Map(blanks.map((b) => [b.id, b])), [blanks]);
   const lineTimesMs = useMemo(() => lines.map((l) => l.timeMs), [lines]);
 
@@ -525,7 +527,7 @@ function PlayScreen({
   const helpLine = help();
 
   return (
-    <main className={styles.main}>
+    <main className={`${styles.main} ${styles.stage} ${videoId ? styles.withVideo : ""}`}>
       {videoId && <WrongVideoLink href={backHref} />}
       <div className={styles.body}>
         <div className={styles.topBar}>

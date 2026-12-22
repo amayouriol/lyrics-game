@@ -7,12 +7,12 @@ import type { Player, PlayerOptions, PlayerStatus } from "./playerTypes";
 
 /**
  * The player sits small in the bottom-right corner, above the game's player
- * bar (88 px tall). YouTube's rules: never hidden or covered. The "Wrong
- * video?" link (wrongVideo.module.css) sits just above it.
+ * bar (88 px tall); on a phone it goes across the top (".lyric-player" in
+ * globals.css). YouTube's rules: never hidden or covered. The "Wrong video?"
+ * link (wrongVideo.module.css) sits next to it.
  */
 const PLAYER_WIDTH = 356;
 const PLAYER_HEIGHT = 200;
-const PLAYER_BOTTOM = 112;
 const READY_TIMEOUT_MS = 12_000;
 const POLL_MS = 250;
 /** YouTube pauses almost at once, so the wait before a line can start later than Spotify's. */
@@ -113,7 +113,7 @@ export function useYouTubePlayer({
     jumpRef.current = { target: 0, until: 0 };
 
     const host = document.createElement("div");
-    host.style.cssText = `position:fixed;right:16px;bottom:${PLAYER_BOTTOM}px;width:${PLAYER_WIDTH}px;height:${PLAYER_HEIGHT}px;z-index:50;background:#000;border-radius:8px;overflow:hidden;`;
+    host.className = "lyric-player";
     const slot = document.createElement("div");
     host.appendChild(slot);
     document.body.appendChild(host);

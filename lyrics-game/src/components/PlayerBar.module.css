@@ -111,3 +111,29 @@
     display: none;
   }
 }
+
+/* Slimmer on a phone, to leave room for the lyrics. */
+@media (max-width: 700px) {
+  .bar {
+    min-height: 0;
+    padding: 8px 16px;
+  }
+
+  .cover {
+    width: 36px;
+    height: 36px;
+  }
+
+  .toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .artist {
+    font-size: 12px;
+  }
+}

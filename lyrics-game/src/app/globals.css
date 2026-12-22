@@ -217,3 +217,42 @@ button.chip--tertiary[aria-pressed="true"] {
   background: var(--tertiary-600);
   color: var(--white);
 }
+
+/* The YouTube player on the game screen: a small corner player on a computer. */
+.lyric-player {
+  position: fixed;
+  right: 16px;
+  bottom: 112px;
+  z-index: 50;
+  width: 356px;
+  height: 200px;
+  overflow: hidden;
+  background: #000;
+  border-radius: 8px;
+}
+
+/* On a phone it goes across the top. Never under 200 px high (YouTube's rule). */
+@media (max-width: 700px) {
+  :root {
+    --video-h: max(200px, 56.25vw);
+  }
+
+  :root[data-keyboard] {
+    --video-h: 200px;
+  }
+
+  .lyric-player {
+    top: var(--vv-top, 0px);
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: var(--video-h);
+    border-radius: 0;
+  }
+
+  .lyric-player iframe {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
