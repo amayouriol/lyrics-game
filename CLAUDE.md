@@ -1,6 +1,6 @@
 # Lyrics Game
 
-A personal Next.js web app: plays a song in the browser from my Spotify Premium account or from YouTube, shows synced lyrics (LRCLIB), hides words and I type or sing them. Desktop browser. Spotify is optional since Phase 13. Since Phase 14 the same code also runs as a web version for friends (`APP_MODE=web`: YouTube only, sign in with Google, data in a free database). Phase 16 added sign in with Google to the web version. Phase 17 (recommendations) is an idea in `plan.md`.
+A personal Next.js web app: plays a song in the browser from my Spotify Premium account or from YouTube, shows synced lyrics (LRCLIB), hides words and I type or sing them. Desktop browser, and since Phase 18 the website also works on phones (tried on an iPhone; rules under 700 px wide). Spotify is optional since Phase 13. Since Phase 14 the same code also runs as a web version for friends (`APP_MODE=web`: YouTube only, sign in with Google, data in a free database). Phase 16 added sign in with Google to the web version. Phase 17 (recommendations) is an idea in `plan.md`.
 
 ## Where things are
 - `lyrics-game/` — the app. Read `lyrics-game/AGENTS.md` first: Next.js 16 has breaking changes; check `node_modules/next/dist/docs/` before writing Next code.

@@ -118,12 +118,12 @@ Result: friends sign in with Google and their songs and games follow them to any
 ## Phase 17: Recommendations from your YouTube likes — idea, not planned yet
 Why: first sign-in shows five songs from your liked music, with Add, Reshuffle and Skip. Reads your likes once and keeps only a list of songs (no permission kept, so nothing expires after 7 days). Needs Google's YouTube permission, which is "sensitive": until Google verifies the app, only friends added by email as test users (up to 100) can use it. YouTube's watch history is not available to apps.
 
-## Phase 18: The website on phones — planned 2026-12-21 (Output/phase-18-spec.md, phase-18-plan.md)
+## Phase 18: The website on phones — closed 2026-12-21 (Output/phase-18-spec.md, phase-18-plan.md)
 Why: friends will open the link on their phones. The website is adapted; no app (cost, rebuilding, two versions).
-- [ ] Step 0: test playing and singing on a real iPhone and Android phone
-- [ ] Phone layout for every screen, with the video across the top in the game
-- [ ] Typing with the phone keyboard; singing where it works
-- [ ] Your play-test on two phones
+- [x] Phone layout for the screens, with the video across the top in the game
+- [x] Typing and singing on your iPhone
+- [x] Added from your test: "Repeat line", less text, the library opens on your recent songs
+- [ ] Still not tested: an Android phone
 
 ## Explicitly out of scope for this plan
 Anything from spec.md's V2 list stays out unless you decide otherwise first: sharing with other people or multi-account login, an unsynced-lyrics fallback mode, score history or leaderboards.

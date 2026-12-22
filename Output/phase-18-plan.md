@@ -15,6 +15,9 @@ Derived from: Output/phase-18-spec.md (draft). Review before building.
 
 > **iPhone, 2026-12-21 (your test):** sound fine (to be confirmed: this is how I read "el tuyo está bien"), typing works. Problem is the layout: everything is cramped, and on the playlists list you have to zoom out, with part of the page falling outside the background. Still to test: Sing mode, and an Android phone.
 
+## Closed 2026-12-21
+You said everything works and asked to leave it there. Boxes left unticked were not confirmed one by one; an Android phone was never reported as tested.
+
 ## 1. The screens around the game
 > 2026-12-21: phone style rules written (top bar, library and lists, Home, song setup, How to play). Lint, tests and build pass. **Not yet looked at on a phone**, so nothing is ticked.
 

@@ -110,3 +110,9 @@ What worked: a spike first (all four risks passed in one afternoon), the same st
 | Two locks (a shared word, then Google) felt like one too many | The word came from Phase 14, before sign-in existed | When a new lock arrives, ask whether the old one is still needed; it was dropped the same day |
 
 What worked: writing the sign-in by hand with a fake Google in the checks (no new package), putting the new lock at one place (`getUserId` and the proxy) so the rest of the app did not change, copying old data once with a "taken" mark so a second person on the same browser cannot claim it, and testing the real sign-in on localhost before production.
+
+## Phase 18 (the website on phones) — what to remember
+| What happened | Cause | Habit to keep |
+|---|---|---|
+| Screens behind sign-in could not be seen while building | The built-in browser was never signed in | Get a signed-in browser before layout work, or try a stand-in page and say it is one |
+| Extra changes came from using it on the phone | Some problems only show in real use | Publish small steps and have them tried on the phone each time |
