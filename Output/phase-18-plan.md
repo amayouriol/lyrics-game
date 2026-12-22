@@ -28,10 +28,10 @@ Derived from: Output/phase-18-spec.md (draft). Review before building.
 - [ ] Hear a line again (agreed 2026-12-21): some lines are packed and seconds of the song get lost. Type and Sing (Sing added the same day, your request; words already heard stay heard, and the song waits for the line again): a "Repeat line" button (starts 1 s before the line; tries already used stay used; the 10 s wait starts again), and after waiting for you the song goes back 1 s. Changes the game on computer too. Type tried by you and working (2026-12-21); Sing written, not yet tried.
 
 ## 2. Game screen
-> 2026-12-21: written for Type and Sing (video across the top, everything under it, keyboard-open layout). Checked with a stand-in page at 375 px; **not yet tried in the real game on a phone**, so nothing is ticked.
+> Done (2026-12-21): video across the top, everything under it, for Type and Sing. You tried it on your iPhone and it looks good.
 
-- [ ] Video across the top, lyrics under it, slimmer player bar, "Wrong video?" link moved.
-- [ ] Results screens (Type and Sing).
+- [x] Video across the top, lyrics under it, slimmer player bar, "Wrong video?" link moved.
+- [x] Results screens (Type and Sing).
 
 ## 3. Typing with the phone keyboard
 - [ ] The box stays visible with the keyboard open, and the keyboard stays open between blanks.
