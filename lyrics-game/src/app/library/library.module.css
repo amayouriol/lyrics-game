@@ -1530,7 +1530,11 @@
   }
 }
 
-/* The Recent tab, and the shortcut down to the add box. */
+/* The Recent tab, on a soft violet so it stands apart. */
+.recentArea {
+  background: #e7e0f3;
+}
+
 .recentBlock + .recentBlock {
   margin-top: 30px;
 }
@@ -1544,32 +1548,37 @@
   text-transform: uppercase;
 }
 
-.addLink {
-  position: relative;
-  z-index: 2;
-  justify-self: start;
-  padding: 12px 18px;
-  border: 1px solid var(--paper);
-  color: var(--paper);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.addLink:hover {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-/* On a phone, go straight to the songs: no big headline on the main page. */
+/* On a phone the songs should be close: a small headline and a short add box. */
 @media (max-width: 700px) {
-  .top:has(.addLink) .title {
+  .homeTop {
+    padding: 16px 16px 14px;
+  }
+
+  .top.homeTop .title h1 {
+    font-size: 26px;
+  }
+
+  .top.homeTop .title h1 br {
     display: none;
   }
 
-  .top:has(.addLink) {
+  .top.homeTop .title > p {
+    display: none;
+  }
+
+  .addSection {
     padding: 14px 16px;
+  }
+
+  .addBox:not(.addFirst) {
+    padding: 14px;
+  }
+
+  .addBox:not(.addFirst) h3 + p {
+    display: none;
+  }
+
+  .libraryTools {
+    padding: 16px 16px 0;
   }
 }

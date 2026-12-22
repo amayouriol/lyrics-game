@@ -28,11 +28,10 @@ import styles from "./library.module.css";
 export type LibraryTab = "recent" | "saved" | "lists" | "spotify";
 
 /**
- * The library's main page, songs ready to play first: a search across what you
- * have, then the tabs: Recent, Favorites, your lists (what you added from
- * YouTube) and, with Spotify, your Spotify lists. Searching replaces the tabs
- * with the songs found. The box for adding songs is below (first when you
- * have nothing yet).
+ * The library's main page: the box for adding songs on top, then the tabs
+ * (Recent, Favorites, your lists and, with Spotify, your Spotify lists), and
+ * under them a search across what you have and the songs. Searching replaces
+ * the tab's content with the songs found.
  */
 export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: boolean }) {
   const router = useRouter();
@@ -40,11 +39,11 @@ export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: 
   const [search, setSearch] = useState("");
   const lists = useOwnLists();
 
-  // Someone with nothing yet (a new friend) gets the add box first. Only a web
+  // Someone with nothing yet (a new friend) gets a bigger add box. Only a web
   // friend: on your own computer the library is rarely empty.
   const empty = web && lists.status === "ready" && lists.sources.length === 0;
   const addBox = (
-    <section id="add" className={styles.addSection}>
+    <section className={styles.addSection}>
       <AddFromYouTube onAdded={lists.reload} first={empty} />
     </section>
   );
@@ -64,7 +63,7 @@ export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: 
 
   return (
     <main className={styles.screen}>
-      <section className={`${styles.top} ${styles.topList}`}>
+      <section className={`${styles.top} ${styles.topList} ${styles.homeTop}`}>
         <div className={styles.title}>
           <p>Your music</p>
           <h1>
@@ -73,62 +72,54 @@ export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: 
             <em>next song.</em>
           </h1>
         </div>
-        {!empty && (
-          <a href="#add" className={styles.addLink}>
-            + Add a song
-          </a>
-        )}
       </section>
 
-      {empty && addBox}
+      {addBox}
 
-      <div className={styles.libraryTools}>
-        <SearchBox
-          value={search}
-          onChange={setSearch}
-          placeholder={web ? "Search the songs you added" : "Search your whole library"}
-          tone="light"
-        />
+      <div
+        className={styles.tabs}
+        style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}
+        role="tablist"
+        aria-label="Library source"
+      >
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            className={tab === t.id ? styles.tabActive : ""}
+            onClick={() => choose(t.id)}
+          >
+            <span>{t.name}</span>
+            <small>{t.about}</small>
+          </button>
+        ))}
       </div>
 
-      {search.trim() !== "" ? (
-        <LibrarySearch search={search} web={web} />
-      ) : (
-        <>
-          <div
-            className={styles.tabs}
-            style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}
-            role="tablist"
-            aria-label="Library source"
-          >
-            {tabs.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={tab === t.id}
-                className={tab === t.id ? styles.tabActive : ""}
-                onClick={() => choose(t.id)}
-              >
-                <span>{t.name}</span>
-                <small>{t.about}</small>
-              </button>
-            ))}
-          </div>
-          {tab === "saved" ? (
-            <SavedTab />
-          ) : tab === "spotify" ? (
-            <SpotifyTab />
-          ) : tab === "lists" ? (
-            <YourListsTab lists={lists} />
-          ) : (
-            <RecentTab />
-          )}
-        </>
-      )}
+      <div className={tab === "recent" && !search.trim() ? styles.recentArea : ""}>
+        <div className={styles.libraryTools}>
+          <SearchBox
+            value={search}
+            onChange={setSearch}
+            placeholder={web ? "Search the songs you added" : "Search your whole library"}
+            tone="light"
+          />
+        </div>
 
-      {/* Your songs come first; adding more is below them. */}
-      {!empty && addBox}
+        {search.trim() !== "" ? (
+          <LibrarySearch search={search} web={web} />
+        ) : tab === "saved" ? (
+          <SavedTab />
+        ) : tab === "spotify" ? (
+          <SpotifyTab />
+        ) : tab === "lists" ? (
+          <YourListsTab lists={lists} />
+        ) : (
+          <RecentTab />
+        )}
+      </div>
+
     </main>
   );
 }
