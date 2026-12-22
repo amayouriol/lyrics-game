@@ -577,3 +577,43 @@
     width: min(100%, 380px);
   }
 }
+
+/* Phones (Phase 18). */
+@media (max-width: 700px) {
+  .main {
+    padding: 16px 20px 56px;
+    overflow-wrap: anywhere;
+  }
+
+  .layout {
+    gap: 28px;
+    padding-top: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coverWrap {
+    justify-self: center;
+    width: min(100%, 280px);
+  }
+
+  .options h1 {
+    font-size: clamp(32px, 10vw, 48px);
+    line-height: 0.95;
+  }
+
+  .back,
+  .panelButton,
+  .languagePick {
+    min-height: 44px;
+  }
+
+  /* Start takes the row; heart and bookmark sit under it. */
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .start {
+    min-width: 0;
+    width: 100%;
+  }
+}

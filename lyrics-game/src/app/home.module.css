@@ -703,3 +703,38 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phones (Phase 18). */
+@media (max-width: 700px) {
+  .main {
+    overflow-wrap: anywhere;
+  }
+
+  .hero,
+  .history,
+  .boardContent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    gap: 32px;
+    padding: 28px 20px;
+  }
+
+  .history {
+    padding: 18px 20px 40px;
+  }
+
+  .hint {
+    padding: 0 20px;
+  }
+
+  .errorPanel {
+    margin: 0 20px;
+  }
+
+  .playAgain {
+    width: 44px;
+    height: 44px;
+  }
+}

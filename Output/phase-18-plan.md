@@ -13,7 +13,11 @@ Derived from: Output/phase-18-spec.md (draft). Review before building.
 - [ ] On the current link, on an iPhone (Safari) and an Android phone (Chrome): sign in, add a song, play it in Type mode and in Sing mode. Sing once with headphones and once without.
 - [ ] Write down what worked for: sound starting, keyboard opening, singing being heard. Results go into the spec and decide step 4.
 
+> **iPhone, 2026-12-21 (your test):** sound fine (to be confirmed: this is how I read "el tuyo está bien"), typing works. Problem is the layout: everything is cramped, and on the playlists list you have to zoom out, with part of the page falling outside the background. Still to test: Sing mode, and an Android phone.
+
 ## 1. The screens around the game
+> 2026-12-21: phone style rules written (top bar, library and lists, Home, song setup, How to play). Lint, tests and build pass. **Not yet looked at on a phone**, so nothing is ticked.
+
 - [ ] Top bar, start page, sign-in pop-up, Home.
 - [ ] Library, a list, adding songs, song setup.
 - [ ] How to play, About.

@@ -209,3 +209,37 @@
     height: 38px;
   }
 }
+
+/* Phones: the links get their own row, so nothing is wider than the screen. */
+@media (max-width: 700px) {
+  .header {
+    min-height: 0;
+    padding: 12px 20px 0;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand account"
+      "nav nav";
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+
+  .account {
+    grid-area: account;
+  }
+
+  .nav {
+    grid-area: nav;
+    justify-content: space-between;
+  }
+
+  .navLink {
+    padding: 16px 0 14px;
+  }
+
+  .menuItem {
+    min-height: 44px;
+    font-size: 11px;
+  }
+}

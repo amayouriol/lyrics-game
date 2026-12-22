@@ -512,3 +512,34 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Phones (Phase 18). */
+@media (max-width: 700px) {
+  .main {
+    overflow-wrap: anywhere;
+  }
+
+  .hero,
+  .good,
+  .modeContent,
+  .progress,
+  .steps,
+  .scoreGrid,
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured,
+  .wide {
+    grid-column: auto;
+  }
+
+  .heading h1 {
+    font-size: clamp(40px, 13vw, 62px);
+  }
+
+  .level {
+    gap: 12px;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+  }
+}

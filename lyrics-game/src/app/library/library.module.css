@@ -1380,3 +1380,152 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+/* Phones (Phase 18). Kept last, so it wins over the rules above. */
+@media (max-width: 700px) {
+  /* minmax(0, …) lets a column be narrower than its longest content. */
+  .top,
+  .tools,
+  .section .tools,
+  .savedGrid,
+  .listLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screen {
+    overflow-wrap: anywhere;
+  }
+
+  .top {
+    min-height: 0;
+    gap: 22px;
+    padding: 32px 20px 30px;
+  }
+
+  .title h1,
+  .topList .title h1 {
+    font-size: clamp(32px, 10vw, 48px);
+    line-height: 0.95;
+  }
+
+  .back {
+    min-height: 44px;
+    margin-bottom: 12px;
+  }
+
+  .tabs {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    padding: 0;
+  }
+
+  .tabs button {
+    min-height: 74px;
+    padding: 16px 8px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .tabs button > span {
+    font-size: 14px;
+  }
+
+  .tabs button > small {
+    font-size: 12px;
+  }
+
+  .section,
+  .listPage {
+    padding: 28px 16px 56px;
+  }
+
+  .addSection {
+    padding: 24px 16px 8px;
+  }
+
+  .libraryTools {
+    padding: 20px 16px;
+  }
+
+  .addBox,
+  .addFirst {
+    padding: 18px;
+  }
+
+  .sectionHeading {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .cards {
+    gap: 22px 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Text under 16px makes an iPhone zoom in when you tap a box. */
+  .search input,
+  .addInput,
+  .addFirst .addInput {
+    font-size: 16px;
+  }
+
+  .filters {
+    justify-content: flex-start;
+  }
+
+  .filterGroup {
+    flex-wrap: wrap;
+  }
+
+  .filterChip,
+  .smallButton,
+  .ghostButton,
+  .removeButton {
+    min-height: 44px;
+  }
+
+  /* Song rows: cover, title and artist, a short note under them. */
+  .trackMain,
+  .trackUnavailable .trackMain {
+    min-height: 68px;
+    padding: 8px 4px;
+    column-gap: 12px;
+    row-gap: 4px;
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .trackN,
+  .trackDur,
+  .start,
+  .trackMain .tag:not(.tagOff) {
+    display: none;
+  }
+
+  .trackCover {
+    width: 48px;
+    height: 48px;
+    grid-row: span 2;
+  }
+
+  .trackMain .tagOff,
+  .trackMain .checking {
+    justify-self: start;
+  }
+
+  .saveButtons {
+    padding-right: 0;
+    gap: 0;
+  }
+
+  .saveButton {
+    width: 40px;
+    height: 44px;
+  }
+
+  .removeButton {
+    margin-right: 0;
+    margin-left: 4px;
+    padding: 6px 8px;
+  }
+}
