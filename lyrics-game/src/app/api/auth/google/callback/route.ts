@@ -50,7 +50,7 @@ export async function GET(request: Request) {
       await adoptPerson(oldId, user.id).catch((error) => console.error("[adoptPerson]", error));
       store.delete(PERSON_COOKIE);
     }
-    return to("/home");
+    return to("/library");
   } catch (error) {
     console.error("[/api/auth/google/callback]", error instanceof Error ? error.message : error);
     return to("/?signin=failed");

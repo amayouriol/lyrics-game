@@ -56,7 +56,7 @@ export function ListActions({
       setProblem(answer.message);
       return;
     }
-    router.push("/library");
+    router.push("/library?tab=lists");
   };
 
   return (

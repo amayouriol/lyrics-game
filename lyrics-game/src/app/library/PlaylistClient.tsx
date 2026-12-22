@@ -128,7 +128,7 @@ export function PlaylistClient({ source, sidebar }: { source: string; sidebar: R
       <section className={`${styles.top} ${styles.topList}`}>
         <div className={styles.title}>
           <Link
-            href={saved ? "/library?tab=saved" : own ? "/library" : "/library?tab=spotify"}
+            href={saved ? "/library?tab=saved" : own ? "/library?tab=lists" : "/library?tab=spotify"}
             className={styles.back}
           >
             <ArrowIcon />

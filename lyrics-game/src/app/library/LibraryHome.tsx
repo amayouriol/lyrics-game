@@ -20,17 +20,19 @@ import { SearchBox } from "./SearchBox";
 import { useSaved } from "./SavedProvider";
 import { songHref } from "./song/[trackId]/loadSong";
 import { AddFromYouTube } from "./AddFromYouTube";
+import { RecentTab } from "./RecentTab";
 import { useOwnLists } from "./useOwnLists";
 import { YourListsTab } from "./YourListsTab";
 import styles from "./library.module.css";
 
-export type LibraryTab = "saved" | "lists" | "spotify";
+export type LibraryTab = "recent" | "saved" | "lists" | "spotify";
 
 /**
- * The library's main page: the box for adding songs first, then a search
- * across what you have, and the tabs below it: your lists (what you added
- * from YouTube), what you saved in the game, and, with Spotify, your Spotify
- * lists. Searching replaces the tabs with the songs found.
+ * The library's main page, songs ready to play first: a search across what you
+ * have, then the tabs: Recent, Favorites, your lists (what you added from
+ * YouTube) and, with Spotify, your Spotify lists. Searching replaces the tabs
+ * with the songs found. The box for adding songs is below (first when you
+ * have nothing yet).
  */
 export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: boolean }) {
   const router = useRouter();
@@ -38,15 +40,25 @@ export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: 
   const [search, setSearch] = useState("");
   const lists = useOwnLists();
 
+  // Someone with nothing yet (a new friend) gets the add box first. Only a web
+  // friend: on your own computer the library is rarely empty.
+  const empty = web && lists.status === "ready" && lists.sources.length === 0;
+  const addBox = (
+    <section id="add" className={styles.addSection}>
+      <AddFromYouTube onAdded={lists.reload} first={empty} />
+    </section>
+  );
+
   // The tab is kept in the address, so coming back from a playlist returns to it.
   const choose = (next: LibraryTab) => {
     setTab(next);
-    router.replace(next === "lists" ? "/library" : `/library?tab=${next}`, { scroll: false });
+    router.replace(next === "recent" ? "/library" : `/library?tab=${next}`, { scroll: false });
   };
 
   const tabs: { id: LibraryTab; name: string; about: string }[] = [
+    { id: "recent", name: "Recent", about: "Ready to play again" },
+    { id: "saved", name: "Favorites", about: "And play later" },
     { id: "lists", name: "Your lists", about: "Songs and playlists you added" },
-    { id: "saved", name: "Saved in Lyric Drop", about: "Your picks and game collections" },
     ...(web ? [] : [{ id: "spotify" as const, name: "From Spotify", about: "Liked songs and playlists" }]),
   ];
 
@@ -61,12 +73,14 @@ export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: 
             <em>next song.</em>
           </h1>
         </div>
+        {!empty && (
+          <a href="#add" className={styles.addLink}>
+            + Add a song
+          </a>
+        )}
       </section>
 
-      <section className={styles.addSection}>
-        {/* Only a web friend starts with nothing; on your own computer the library is rarely empty. */}
-        <AddFromYouTube onAdded={lists.reload} first={web && lists.status === "ready" && lists.sources.length === 0} />
-      </section>
+      {empty && addBox}
 
       <div className={styles.libraryTools}>
         <SearchBox
@@ -105,11 +119,16 @@ export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: 
             <SavedTab />
           ) : tab === "spotify" ? (
             <SpotifyTab />
-          ) : (
+          ) : tab === "lists" ? (
             <YourListsTab lists={lists} />
+          ) : (
+            <RecentTab />
           )}
         </>
       )}
+
+      {/* Your songs come first; adding more is below them. */}
+      {!empty && addBox}
     </main>
   );
 }

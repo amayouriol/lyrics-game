@@ -1529,3 +1529,47 @@
     padding: 6px 8px;
   }
 }
+
+/* The Recent tab, and the shortcut down to the add box. */
+.recentBlock + .recentBlock {
+  margin-top: 30px;
+}
+
+.recentTitle {
+  margin: 0 0 12px;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.addLink {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  padding: 12px 18px;
+  border: 1px solid var(--paper);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.addLink:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* On a phone, go straight to the songs: no big headline on the main page. */
+@media (max-width: 700px) {
+  .top:has(.addLink) .title {
+    display: none;
+  }
+
+  .top:has(.addLink) {
+    padding: 14px 16px;
+  }
+}

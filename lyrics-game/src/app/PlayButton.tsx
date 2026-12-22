@@ -30,7 +30,7 @@ export function PlayButton({
 
   if (signedIn) {
     return (
-      <a className={className} href="/home">
+      <a className={className} href="/library">
         {children}
       </a>
     );
