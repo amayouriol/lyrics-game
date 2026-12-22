@@ -24,7 +24,7 @@ Derived from: Output/phase-18-spec.md (draft). Review before building.
 
 ## Feedback from your iPhone (2026-12-21, after step 1)
 - [x] Song screen: less text, and no Spotify choice for songs that only play from YouTube.
-- [ ] Find songs faster (agreed 2026-12-21): the library opens on a Recent tab (recently played, then recently added), then Favorites and Your lists; adding songs is below, with a "+ Add a song" shortcut at the top; signing in and the Play button land on the library. Changes the computer version too. Written, checks pass, **not yet seen in the app**.
+- [x] Find songs faster (2026-12-21): the library has the add box on top, then Recent, Favorites and Your lists, with the search under them; signing in and Play land on it. You checked it: good.
 - [ ] Hear a line again (agreed 2026-12-21): some lines are packed and seconds of the song get lost. Type and Sing (Sing added the same day, your request; words already heard stay heard, and the song waits for the line again): a "Repeat line" button (starts 1 s before the line; tries already used stay used; the 10 s wait starts again), and after waiting for you the song goes back 1 s. Changes the game on computer too. Type tried by you and working (2026-12-21); Sing written, not yet tried.
 
 ## 2. Game screen
