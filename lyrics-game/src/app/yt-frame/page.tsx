@@ -60,6 +60,7 @@ export default function YouTubeFrame() {
       if (e.data?.source !== FRAME_TAG) return;
       if (e.data.cmd === "play") player?.playVideo();
       else if (e.data.cmd === "pause") player?.pauseVideo();
+      else if (e.data.cmd === "seek") player?.seekTo(Number(e.data.seconds) || 0, true);
     };
     window.addEventListener("message", onMessage);
 

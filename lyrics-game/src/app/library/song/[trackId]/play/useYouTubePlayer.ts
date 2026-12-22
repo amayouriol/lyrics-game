@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPlayer, hideCaptions, YT_STATE, type YTPlayer } from "./youtubeApi";
+import { replayFromMs, resumeFromMs } from "@/lib/game";
 import type { Player, PlayerOptions, PlayerStatus } from "./playerTypes";
 
 /**
@@ -55,6 +56,7 @@ export function useYouTubePlayer({
   lineTimesMs,
   onEnded,
   enabled = true,
+  rewindOnResume = false,
 }: YouTubePlayerOptions): Player {
   const [status, setStatus] = useState<PlayerStatus>({ kind: "connecting" });
   const [paused, setPaused] = useState(true);
@@ -70,6 +72,12 @@ export function useYouTubePlayer({
   const onEndedRef = useRef(onEnded);
   const holdRef = useRef<number | null>(null);
   const heldRef = useRef(false);
+  /** Lines started, as last shown. */
+  const lineCountRef = useRef(0);
+  /** After going back, the line that stays on screen until the song reaches it again. */
+  const floorRef = useRef(0);
+  /** Just after a jump, reports from before it are ignored. */
+  const jumpRef = useRef({ target: 0, until: 0 });
   const lastHideRef = useRef(0);
 
   useEffect(() => {
@@ -78,6 +86,14 @@ export function useYouTubePlayer({
 
   const setHoldBeforeMs = useCallback((ms: number | null) => {
     holdRef.current = ms;
+  }, []);
+
+  /** Moves the song to another spot and keeps it playing. */
+  const jumpTo = useCallback((positionMs: number) => {
+    clockRef.current = { positionMs, at: performance.now(), paused: true };
+    jumpRef.current = { target: positionMs, until: performance.now() + 1_500 };
+    playerRef.current?.seekTo(positionMs / 1000, true);
+    playerRef.current?.playVideo();
   }, []);
 
   // Create the corner player and follow it.
@@ -92,6 +108,9 @@ export function useYouTubePlayer({
     endedRef.current = false;
     heldRef.current = false;
     clockRef.current = { positionMs: 0, at: performance.now(), paused: true };
+    lineCountRef.current = 0;
+    floorRef.current = 0;
+    jumpRef.current = { target: 0, until: 0 };
 
     const host = document.createElement("div");
     host.style.cssText = `position:fixed;right:16px;bottom:${PLAYER_BOTTOM}px;width:${PLAYER_WIDTH}px;height:${PLAYER_HEIGHT}px;z-index:50;background:#000;border-radius:8px;overflow:hidden;`;
@@ -144,6 +163,9 @@ export function useYouTubePlayer({
         if (startedRef.current) end();
         return;
       }
+      const jump = jumpRef.current;
+      if (performance.now() < jump.until && p.getCurrentTime() * 1000 > jump.target + 2_500) return;
+
       if (state === YT_STATE.playing) {
         const hold = holdRef.current;
         const position = p.getCurrentTime() * 1000;
@@ -255,8 +277,14 @@ export function useYouTubePlayer({
         setHeld(false);
         setHeldSince(null);
         setPaused(false);
-        clockRef.current = { ...clockRef.current, at: performance.now(), paused: false };
-        playerRef.current?.playVideo();
+        const line = lineCountRef.current;
+        if (rewindOnResume && line > 0) {
+          floorRef.current = line;
+          jumpTo(resumeFromMs(clockRef.current.positionMs, lineTimesMs[line - 1]));
+        } else {
+          clockRef.current = { ...clockRef.current, at: performance.now(), paused: false };
+          playerRef.current?.playVideo();
+        }
       } else if (
         !heldRef.current &&
         hold !== null &&
@@ -283,9 +311,12 @@ export function useYouTubePlayer({
         lastSec = sec;
         setPositionSec(sec);
       }
-      const line = linesStarted(lineTimesMs, position);
+      let line = linesStarted(lineTimesMs, position);
+      if (line >= floorRef.current) floorRef.current = 0;
+      else line = floorRef.current;
       if (line !== lastLine) {
         lastLine = line;
+        lineCountRef.current = line;
         setLineIndex(line);
       }
       if (
@@ -301,7 +332,18 @@ export function useYouTubePlayer({
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [enabled, durationMs, lineTimesMs]);
+  }, [enabled, durationMs, lineTimesMs, rewindOnResume, jumpTo]);
+
+  const repeatLine = useCallback(() => {
+    const line = lineCountRef.current;
+    if (line < 1 || !startedRef.current || endedRef.current) return;
+    floorRef.current = line;
+    heldRef.current = false;
+    setHeld(false);
+    setHeldSince(null);
+    setPaused(false);
+    jumpTo(replayFromMs(lineTimesMs[line - 1]));
+  }, [jumpTo, lineTimesMs]);
 
   const togglePause = useCallback(() => {
     const p = playerRef.current;
@@ -343,6 +385,7 @@ export function useYouTubePlayer({
     positionSec,
     lineIndex,
     togglePause,
+    repeatLine,
     resume,
     unblock,
     retry,

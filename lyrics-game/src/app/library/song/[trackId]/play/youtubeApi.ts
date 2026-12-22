@@ -17,6 +17,7 @@ export const YT_STATE = {
 export interface YTPlayer {
   playVideo(): void;
   pauseVideo(): void;
+  seekTo(seconds: number, allowSeekAhead: boolean): void;
   getCurrentTime(): number;
   getDuration(): number;
   getPlayerState(): number;
@@ -145,6 +146,12 @@ function createFramedPlayer(slot: HTMLElement, setup: PlayerSetup): YTPlayer {
   const player: YTPlayer = {
     playVideo: () => send("play"),
     pauseVideo: () => send("pause"),
+    seekTo: (seconds) => {
+      // Don't wait for the next message to know where the song now is.
+      time = seconds;
+      timeAt = performance.now();
+      send("seek", seconds);
+    },
     // The page sends the time every 100 ms; between messages it keeps counting.
     getCurrentTime: () => (state === YT_STATE.playing ? time + (performance.now() - timeAt) / 1000 : time),
     getDuration: () => duration,
@@ -156,8 +163,8 @@ function createFramedPlayer(slot: HTMLElement, setup: PlayerSetup): YTPlayer {
     },
   };
 
-  function send(cmd: "play" | "pause") {
-    frame.contentWindow?.postMessage({ source: FRAME_TAG, cmd }, frameOrigin);
+  function send(cmd: "play" | "pause" | "seek", seconds?: number) {
+    frame.contentWindow?.postMessage({ source: FRAME_TAG, cmd, seconds }, frameOrigin);
   }
 
   function onMessage(e: MessageEvent) {

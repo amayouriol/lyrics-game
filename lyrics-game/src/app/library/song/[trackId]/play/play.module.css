@@ -638,3 +638,27 @@
   margin-left: 6px;
   background: var(--ink);
 }
+
+/* Hear the current line again. */
+.repeat {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #4b4650;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.repeat:hover:not(:disabled) {
+  border-color: var(--violet);
+}
+
+.repeat:disabled {
+  cursor: default;
+  opacity: 0.4;
+}

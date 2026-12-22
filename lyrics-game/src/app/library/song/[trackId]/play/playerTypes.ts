@@ -28,6 +28,8 @@ export interface PlayerOptions {
   videoId?: string | null;
   /** False while another player is in use for this song; this one stays idle. Default true. */
   enabled?: boolean;
+  /** After waiting for an answer, go back a moment before carrying on. */
+  rewindOnResume?: boolean;
 }
 
 export interface Player {
@@ -41,6 +43,8 @@ export interface Player {
   /** Number of lines whose start time has passed. */
   lineIndex: number;
   togglePause: () => void;
+  /** Plays the current line again, from a moment before it. */
+  repeatLine: () => void;
   /** After playback dropped: take it back to this browser at the same spot. */
   resume: () => Promise<void>;
   /** After the browser blocked sound: call inside a click. */

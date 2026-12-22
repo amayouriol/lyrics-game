@@ -282,13 +282,21 @@ function PlayScreen({
     positionSec,
     lineIndex,
     togglePause,
+    repeatLine,
     resume,
     unblock,
     retry,
     stop,
     setHoldBeforeMs,
     getPositionMs,
-  } = usePlayback({ trackId, videoId, durationMs: track.durationMs, lineTimesMs, onEnded });
+  } = usePlayback({
+    trackId,
+    videoId,
+    durationMs: track.durationMs,
+    lineTimesMs,
+    onEnded,
+    rewindOnResume: true,
+  });
 
   const currentLine = lineIndex - 1;
   const activeId = activeBlankId(blanks, answers, currentLine);
@@ -642,6 +650,16 @@ function PlayScreen({
         {status.kind === "playing" && !hidden && (
           <div className={styles.below}>
             <div className={`${styles.help} ${styles[helpLine.tone]}`}>{helpLine.text}</div>
+            <button
+              type="button"
+              className={styles.repeat}
+              disabled={currentLine < 0}
+              // Keeps the cursor in the word box, so a phone's keyboard stays open.
+              onPointerDown={(e) => e.preventDefault()}
+              onClick={repeatLine}
+            >
+              ↺ Repeat line
+            </button>
             <div className={styles.lineNumber}>
               Line {Math.max(0, lineIndex)} of {lines.length}
             </div>

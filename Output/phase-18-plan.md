@@ -25,7 +25,7 @@ Derived from: Output/phase-18-spec.md (draft). Review before building.
 ## Feedback from your iPhone (2026-12-21, after step 1)
 - [x] Song screen: less text, and no Spotify choice for songs that only play from YouTube.
 - [ ] Find songs faster (to agree first): after signing in, recent songs ready to play, with Recent, Favorites and your lists to switch between; adding songs comes after. Changes the computer version too.
-- [ ] Hear a line again (to agree first): some lines are packed and seconds of the song get lost. A "repeat this line" button, and the song starts a moment earlier after waiting for you. Changes the game on computer too.
+- [ ] Hear a line again (agreed 2026-12-21): some lines are packed and seconds of the song get lost. Type mode only: a "Repeat line" button (starts 1 s before the line; tries already used stay used; the 10 s wait starts again), and after waiting for you the song goes back 1 s. Changes the game on computer too. Written, checks pass, **not yet tried in the game**.
 
 ## 2. Game screen
 - [ ] Video across the top, lyrics under it, slimmer player bar, "Wrong video?" link moved.

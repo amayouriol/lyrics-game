@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { fetchToken, getSharedPlayer } from "./sharedPlayer";
+import { replayFromMs, resumeFromMs } from "@/lib/game";
 import type { Player, PlayerError, PlayerOptions, PlayerStatus } from "./playerTypes";
 
 const READY_TIMEOUT_MS = 10_000;
@@ -57,6 +58,7 @@ export function usePlayer({
   lineTimesMs,
   onEnded,
   enabled = true,
+  rewindOnResume = false,
 }: PlayerOptions): Player {
   const router = useRouter();
   const [status, setStatus] = useState<PlayerStatus>({ kind: "connecting" });
@@ -75,6 +77,12 @@ export function usePlayer({
   const onEndedRef = useRef(onEnded);
   const holdRef = useRef<number | null>(null);
   const heldRef = useRef(false);
+  /** Lines started, as last shown. */
+  const lineCountRef = useRef(0);
+  /** After going back, the line that stays on screen until the song reaches it again. */
+  const floorRef = useRef(0);
+  /** Just after a jump, reports from before it are ignored. */
+  const jumpRef = useRef({ target: 0, until: 0 });
 
   useEffect(() => {
     onEndedRef.current = onEnded;
@@ -82,6 +90,14 @@ export function usePlayer({
 
   const setHoldBeforeMs = useCallback((ms: number | null) => {
     holdRef.current = ms;
+  }, []);
+
+  /** Moves the song to another spot and keeps it playing. */
+  const jumpTo = useCallback((positionMs: number) => {
+    clockRef.current = { positionMs, at: performance.now(), paused: true };
+    jumpRef.current = { target: positionMs, until: performance.now() + 1_500 };
+    const player = playerRef.current;
+    player?.seek(positionMs).then(() => player.resume()).catch(() => {});
   }, []);
 
   const expire = useCallback(() => router.push("/?expired=1"), [router]);
@@ -125,6 +141,9 @@ export function usePlayer({
     endedRef.current = false;
     heldRef.current = false;
     clockRef.current = { positionMs: 0, at: performance.now(), paused: true };
+    lineCountRef.current = 0;
+    floorRef.current = 0;
+    jumpRef.current = { target: 0, until: 0 };
 
     const fail = (error: PlayerError) => {
       if (!cancelled) setStatus({ kind: "error", error });
@@ -175,6 +194,8 @@ export function usePlayer({
 
       dropped = false;
       missedChecks = 0;
+      const jump = jumpRef.current;
+      if (performance.now() < jump.until && state.position > jump.target + 2_500) return;
       const hold = holdRef.current;
       if (heldRef.current && hold !== null) {
         // Waiting for an answer: Spotify may report a spot a little past the
@@ -319,8 +340,14 @@ export function usePlayer({
         setHeld(false);
         setHeldSince(null);
         setPaused(false);
-        clockRef.current = { ...clockRef.current, at: performance.now(), paused: false };
-        playerRef.current?.resume();
+        const line = lineCountRef.current;
+        if (rewindOnResume && line > 0) {
+          floorRef.current = line;
+          jumpTo(resumeFromMs(clockRef.current.positionMs, lineTimesMs[line - 1]));
+        } else {
+          clockRef.current = { ...clockRef.current, at: performance.now(), paused: false };
+          playerRef.current?.resume();
+        }
       } else if (
         !heldRef.current &&
         hold !== null &&
@@ -347,9 +374,12 @@ export function usePlayer({
         lastSec = sec;
         setPositionSec(sec);
       }
-      const line = linesStarted(lineTimesMs, position);
+      let line = linesStarted(lineTimesMs, position);
+      if (line >= floorRef.current) floorRef.current = 0;
+      else line = floorRef.current;
       if (line !== lastLine) {
         lastLine = line;
+        lineCountRef.current = line;
         setLineIndex(line);
       }
       if (
@@ -365,7 +395,18 @@ export function usePlayer({
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [durationMs, lineTimesMs]);
+  }, [durationMs, lineTimesMs, rewindOnResume, jumpTo]);
+
+  const repeatLine = useCallback(() => {
+    const line = lineCountRef.current;
+    if (line < 1 || !startedRef.current || endedRef.current) return;
+    floorRef.current = line;
+    heldRef.current = false;
+    setHeld(false);
+    setHeldSince(null);
+    setPaused(false);
+    jumpTo(replayFromMs(lineTimesMs[line - 1]));
+  }, [jumpTo, lineTimesMs]);
 
   const togglePause = useCallback(() => {
     playerRef.current?.togglePlay();
@@ -416,6 +457,7 @@ export function usePlayer({
     positionSec,
     lineIndex,
     togglePause,
+    repeatLine,
     resume,
     unblock,
     retry,

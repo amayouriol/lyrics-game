@@ -9,6 +9,8 @@ import {
   isMatch,
   makeIsWord,
   nextDifficulty,
+  replayFromMs,
+  resumeFromMs,
   LONG_LINE_WORDS,
   pickBlanks,
   pointsFor,
@@ -263,4 +265,14 @@ test("the verdict follows accuracy", () => {
   assert.equal(verdict(50), "Decent. The chorus carried you.");
   assert.equal(verdict(1), "Were you even listening?");
   assert.equal(verdict(0), "Nothing. Humming doesn't count.");
+});
+
+test("repeating a line starts a second before it, never before the song", () => {
+  assert.equal(replayFromMs(20_000), 19_000);
+  assert.equal(replayFromMs(400), 0);
+});
+
+test("after a wait the song goes back a second, but stays on the line", () => {
+  assert.equal(resumeFromMs(24_000, 20_000), 23_000);
+  assert.equal(resumeFromMs(20_600, 20_000), 20_000);
 });

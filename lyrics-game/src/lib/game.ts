@@ -66,6 +66,22 @@ export const WAIT_LIMIT_MS = 10_000;
 /** The countdown turns red for its last seconds. */
 export const WAIT_WARNING_SEC = 5;
 
+/** How far back the song goes to give you a run-up to a line you want to hear. */
+export const REPLAY_LEAD_MS = 1_000;
+
+/** "Repeat line": a moment before the line starts. */
+export function replayFromMs(lineStartMs: number): number {
+  return Math.max(0, lineStartMs - REPLAY_LEAD_MS);
+}
+
+/**
+ * After the song waited for you, it goes back a moment so nothing is lost,
+ * but not past the start of the line you're on.
+ */
+export function resumeFromMs(positionMs: number, lineStartMs: number): number {
+  return Math.max(lineStartMs, positionMs - REPLAY_LEAD_MS);
+}
+
 /** A word that does come back (see pickBlanks) waits at least this many lines. */
 export const SPACING_LINES = 8;
 
