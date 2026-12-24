@@ -39,12 +39,19 @@ export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: 
   const [search, setSearch] = useState("");
   const lists = useOwnLists();
 
+  // The Recent tab loads its own songs, so it has to hear about new ones too.
+  const [addedCount, setAddedCount] = useState(0);
+  const songsAdded = () => {
+    lists.reload();
+    setAddedCount((n) => n + 1);
+  };
+
   // Someone with nothing yet (a new friend) gets a bigger add box. Only a web
   // friend: on your own computer the library is rarely empty.
   const empty = web && lists.status === "ready" && lists.sources.length === 0;
   const addBox = (
     <section className={styles.addSection}>
-      <AddFromYouTube onAdded={lists.reload} first={empty} />
+      <AddFromYouTube onAdded={songsAdded} first={empty} />
     </section>
   );
 
@@ -116,7 +123,7 @@ export function LibraryHome({ initialTab, web }: { initialTab: LibraryTab; web: 
         ) : tab === "lists" ? (
           <YourListsTab lists={lists} />
         ) : (
-          <RecentTab />
+          <RecentTab addedCount={addedCount} />
         )}
       </div>
 

@@ -19,7 +19,7 @@ interface Progress {
 }
 
 /** The songs you're most likely to want next: the ones you just played, then the newest added. */
-export function RecentTab() {
+export function RecentTab({ addedCount }: { addedCount: number }) {
   const [played, setPlayed] = useState<Progress | null>(null);
   const [added, setAdded] = useState<LibraryTrack[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -40,7 +40,7 @@ export function RecentTab() {
     return () => {
       ignore = true;
     };
-  }, [reloadKey]);
+  }, [reloadKey, addedCount]);
 
   // A song played more than once shows once.
   const games = [
