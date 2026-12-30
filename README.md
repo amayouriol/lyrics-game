@@ -162,7 +162,11 @@ It runs free on two services. You create the accounts yourself; nothing is paid.
 - **Friends' data** is kept under their Google account, so clearing cookies or changing device loses nothing. Lyrics and the video chosen for each song are shared, so a song one friend added is quick for the next.
 - **Previews are private.** Vercel puts every non-`main` branch on its own address that only you can open while logged in to Vercel. Friends use the main address.
 - **Free-plan limits.** The first visit after a quiet spell can take a few seconds. Upstash's free plan has a monthly allowance that is plenty for a few friends.
-- **Lyrics** come from LRCLIB, a community service, and aren't licensed for public use. That is why the link is behind a word and shared only with friends. The web version has an **About and privacy** page that says what it keeps.
+- **Lyrics** come from LRCLIB, a community service, and aren't licensed for public use. That is why the link asks you to sign in with Google and is shared only with friends. The web version has an **About and privacy** page that says what it keeps.
+
+## License
+
+The code is under the [MIT license](LICENSE). It covers the code only, not the lyrics, music or videos the game shows or plays.
 
 ## For developers
 
