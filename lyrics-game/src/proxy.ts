@@ -35,6 +35,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Not the built files and pictures.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.svg$).*)"],
+  // Not the built files and pictures, nor Vercel's own addresses (visit counts).
+  matcher: ["/((?!_vercel|_next/static|_next/image|favicon.ico|.*\\.svg$).*)"],
 };

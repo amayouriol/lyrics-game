@@ -39,10 +39,12 @@ export default function AboutPage() {
           </li>
         </ul>
         <p>
-          There are no ads, no analytics and no trackers of its own. Nothing is sold or shared. The
-          hosts (Vercel and Upstash) keep the usual server records of requests. If you
-          clear your browser&apos;s cookies, you only have to sign in again: your songs and games
-          come back.
+          There are no ads of its own, and nothing is sold. Visits are counted with Vercel Web
+          Analytics: which pages are opened (a song&apos;s page address says which song), where
+          the visit came from, and the kind of device and country. It sets no cookies and is not
+          given your name or email. The hosts (Vercel and Upstash) keep the usual server records
+          of requests. If you clear your browser&apos;s cookies, you only have to sign in again:
+          your songs and games come back.
         </p>
       </section>
 

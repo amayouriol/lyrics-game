@@ -1,4 +1,6 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
+import { isWebMode } from "@/lib/app-mode";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +18,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Iosevka+Charon+Mono:wght@400;500;700&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Visit counts, only for the web version on Vercel: your own copy sends nothing. */}
+        {isWebMode() && <Analytics />}
+      </body>
     </html>
   );
 }
